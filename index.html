@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Web Version - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script>
+        window.alert("Welcome to my site");
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(125deg, #4da9ff, #003366);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #greeting-container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-center-wrapper {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 3; 
+            padding: 80px 0;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 2; 
+        }
+
+        .card {
+            transition: transform 0.3s ease;
+            border-radius: 15px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+         .footer {
+            background: linear-gradient(125deg, #4da9ff, #003366);
+        }
+
+        .deco-jellyfish, .deco-jell {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .deco-jellyfish {
+            width: 250px;
+            top: 15%;
+            left: 5%;
+            opacity: 0.5;
+            animation: floatJelly 6s ease-in-out infinite;
+        }
+
+        .deco-jell {
+            width: 380px;
+            bottom: 15%;
+            right: -4%;
+            opacity: 0.4;
+            animation: floatJelly 6s ease-in-out infinite;
+        }
+
+        @keyframes floatJelly {
+            0%, 100% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-20px) rotate(-10deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <script>
+        let umurInput = prompt("Masukkan Umur Anda:");
+        let Umur = parseInt(umurInput);
+        let keterangan = isNaN(Umur) ? "Pengunjung" : (Umur >= 20 ? "Dewasa" : "Remaja/Anak");
+        console.log("Kategori: " + keterangan);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+
+    <section class="hero-section">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">MyNature</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tentang_laut.html">Tentang</a></li>
+                        <li class="nav-item"><a class="nav-link" href="galeri_laut.html">Galeri</a></li>
+                        <li class="nav-item"><a class="nav-link" href="kontak_laut.html">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-center-wrapper">
+            <div class="container text-center">
+                <div id="greeting-container">
+                    <span id="txt-sapaan"></span> | <span id="txt-tanggal"></span> | <span id="txt-jam" class="fw-bold"></span>
+                </div>
+
+        <div class="hero-center-wrapper">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold">LET'S SEE THE NATURE</h1>
+                    <p class="lead">Explore, understand, and protect the ocean</p><br>
+                    <a href="#about-section" class="btn btn-light px-4">let's dive in</a>
+                    <section id="about-section" style="padding: 20px 0;"></section>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card shadow">
+                            <div class="card-body text-center text-black">
+                                <h5 class="card-title fw-bold">Look Deep</h5>
+                                <p class="card-text">Keindahan di kedalaman laut</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow">
+                            <div class="card-body text-center text-black">
+                                <h5 class="card-title fw-bold">Let's See</h5>
+                                <p class="card-text">Ragam biota yang hidup di laut</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card shadow">
+                            <div class="card-body text-center text-black">
+                                <h5 class="card-title fw-bold">The Story</h5>
+                                <p class="card-text">Pesonanya yang tidak banyak orang tahu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <img src="ubur2 png.png" class="deco-jellyfish" alt="Jellyfish">
+        <img src="ubur2 png.png" class="deco-jell" alt="jell">
+
+
+        <div class="wave">
+            <svg viewBox="0 0 500 150" preserveAspectRatio="none" style="height: 100%; width: 100%;">
+                <path d="M0.00,49.98 C149.99,150.00 349.20,-49.98 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: #fff;"></path>
+            </svg>
+        </div>
+    </section>
+
+   <section style="background: white; padding: 20px 0;">
+        <div class="container text-center text-muted">
+            <h2>LAUTAN ITU...</h2><br>
+            <p>Lautan menutupi sebagian besar permukaan bumi dan menjadi bagian penting dari kehidupan manusia, meski sering kali tidak sepenuhnya dipahami. Dari permukaan, laut tampak sederhana dan tenang. Namun, di baliknya terdapat dunia yang kaya akan kehidupan, saling terhubung, dan bekerja menjaga keseimbangan alam.<br><br>
+            Di dalam laut, berbagai ekosistem hidup berdampingan. Terumbu karang menjadi rumah bagi beragam makhluk laut sekaligus pelindung alami garis pantai. Lebih dalam lagi, kehidupan tetap berlangsung dalam kondisi gelap dan dingin, menunjukkan kemampuan adaptasi makhluk hidup yang luar biasa. Setiap organisme, dari yang terbesar hingga yang mikroskopis, memiliki peran dalam menjaga rantai kehidupan laut. Laut juga berfungsi sebagai pengatur iklim bumi. Arus laut membantu mendistribusikan panas, sementara organisme kecil seperti fitoplankton menghasilkan sebagian besar oksigen yang kita hirup setiap hari. Dengan demikian, keberlangsungan hidup di darat sangat bergantung pada kesehatan ekosistem laut.<br><br>
+            Website ini hadir sebagai ruang belajar untuk mengenal laut secara lebih dekat dan berbasis pengetahuan. Melalui informasi yang disajikan, pengunjung diajak memahami kekayaan laut, perannya bagi bumi, serta tantangan yang dihadapi akibat aktivitas manusia dan perubahan iklim. Dengan menelusuri website ini, diharapkan tumbuh kesadaran bahwa menjaga laut bukan hanya tanggung jawab satu pihak, melainkan upaya bersama demi masa depan yang berkelanjutan.</p>
+        </div>
+    </section>
+
+    <header class="footer">
+    <footer class="text-white text-center p-3">
+      © 2025 Aulia Rahma | 251011700319
+    </footer>
+    </header>
+
+    <script>
+        function updateWaktu() {
+            var waktu = new Date();
+            
+            var jam = waktu.getHours();
+            var menit = waktu.getMinutes();
+            var sapaan = "";
+            
+            if (jam <= 9) {
+                sapaan = "Good Morning 🌅";
+            } else if (jam <= 14) {
+                sapaan = "Selamat Siang ☀️";
+            } else if (jam <= 18) {
+                sapaan = "Selamat Sore 🌊";
+            } else {
+                sapaan = "Selamat Malam 🌙";
+            }
+
+            var namaHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            var namaBulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+            
+            var hari = namaHari[waktu.getDay()];
+            var tgl = waktu.getDate();
+            var bulan = namaBulan[waktu.getMonth()];
+            var tahun = waktu.getFullYear();
+
+            document.getElementById("txt-sapaan").innerHTML = sapaan;
+            document.getElementById("txt-tanggal").innerHTML = hari + ", " + tgl + " " + bulan + " " + tahun;
+            
+            var menitTampil = menit < 10 ? "0" + menit : menit;
+            document.getElementById("txt-jam").innerHTML = jam + ":" + menitTampil;
+        }
+
+        updateWaktu();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

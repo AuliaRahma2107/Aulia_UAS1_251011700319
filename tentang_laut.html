@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Web Version - Tentang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(125deg, #4da9ff, #003366);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-text {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer {
+            background: #fff;
+        }
+
+        .deco-jellyfish, .deco-jell {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .deco-jellyfish {
+            width: 200px;
+            top: 55%;
+            left: -3%;
+            opacity: 0.5;
+            animation: floatJelly 6s ease-in-out infinite;
+        }
+
+        .deco-jell {
+            width: 350px;
+            bottom: 10%;
+            right: -3%;
+            opacity: 0.4;
+            animation: floatJelly 6s ease-in-out infinite;
+        }
+
+        @keyframes floatJelly {
+            0%, 100% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-20px) rotate(-10deg); }
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -10px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { bottom: -10px; transform: translateX(0); }
+            50% { transform: translateX(50px); }
+            100% { bottom: 100vh; transform: translateX(-50px); opacity: 0; }
+        }
+
+    </style>
+</head>
+
+<script>
+    const observers = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    });
+
+    const content = document.querySelector('.container');
+    content.style.opacity = "0";
+    content.style.transform = "translateY(50px)";
+    content.style.transition = "all 1s ease-out";
+    
+    observers.observe(content);
+</script>
+
+<body>
+
+    <section class="hero-section">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">MyNature</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="tentang_laut.html">Tentang</a></li>
+                        <li class="nav-item"><a class="nav-link" href="galeri_laut.html">Galeri</a></li>
+                        <li class="nav-item"><a class="nav-link" href="kontak_laut.html">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <section class="container mt-5 mb-5">
+            <div class="glass-box">
+                <h2 class="text-center fw-bold mb-4">INI KAMI</h2>
+                <div class="content-text">
+                    <p>MyNature hadir sebagai ruang edukasi digital yang bertujuan memperkenalkan laut sebagai bagian penting dari kehidupan manusia dan keseimbangan bumi. Website ini dikembangkan untuk membantu pengunjung mengenal laut secara lebih dekat, tidak hanya sebagai bentang alam yang indah, tetapi sebagai sistem kehidupan yang kompleks, saling terhubung, dan memiliki peran vital bagi masa depan planet.Melalui konten yang disusun secara informatif dan mudah dipahami, MyNature mengajak pengunjung untuk memahami laut dari berbagai sudut pandang—mulai dari keanekaragaman hayati, fungsi ekologis, hingga tantangan nyata yang dihadapi ekosistem laut akibat aktivitas manusia dan perubahan iklim. Setiap informasi dirancang untuk membangun pemahaman yang berbasis pengetahuan, sehingga pengunjung dapat melihat laut secara utuh dan berimbang.Lebih dari sekadar menyampaikan informasi, MyNature mendorong tumbuhnya kepedulian dan rasa memiliki terhadap laut. Dengan mengenal dan memahami, diharapkan pengunjung dapat menumbuhkan rasa cinta terhadap laut dan seluruh ragam kehidupan di dalamnya. Kesadaran ini menjadi langkah awal untuk mendorong perilaku yang lebih bertanggung jawab terhadap lingkungan laut.MyNature juga mengajak setiap pengunjung untuk berperan aktif dalam menjaga kelestarian laut. Melalui edukasi, refleksi, dan ajakan sederhana yang dapat diterapkan dalam kehidupan sehari-hari, website ini menegaskan bahwa perlindungan laut bukan hanya tugas ilmuwan atau pemerintah, tetapi tanggung jawab bersama. Dengan menjaga laut, kita menjaga sumber kehidupan bagi generasi hari ini dan masa depan.</p>
+                </div>
+            </div>
+        </section>
+
+        <img src="ubur2 png.png" class="deco-jellyfish" alt="Jellyfish">
+        <img src="ubur2 png.png" class="deco-jell" alt="jell">
+
+    </section>
+
+    <header class="footer">
+    <footer class="text-#003366 text-center p-3">
+      © 2025 Aulia Rahma | 251011700319
+    </footer>
+    </header>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

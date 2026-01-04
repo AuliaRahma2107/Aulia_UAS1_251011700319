@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Web Version - Kontak</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(125deg, #4da9ff, #003366);
+            color: white;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .btn-custom {
+            background-color: #003366;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #4da9ff;
+            color: white;
+        }
+
+        .deco-jellyfish, .deco-jell {
+            position: absolute; z-index: 1;
+            pointer-events: none; opacity: 0.4;
+            animation: floatJelly 6s ease-in-out infinite;
+        }
+
+        .deco-jellyfish { width: 250px; top: 10%; left: -5%; }
+        .deco-jell { width: 350px; bottom: 5%; right: -5%; }
+
+        @keyframes floatJelly {
+            0%, 100% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-30px) rotate(-10deg); }
+        }
+
+        footer {
+            background: #f8f9fa;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">MyNature</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tentang_laut.html">Tentang</a></li>
+                        <li class="nav-item"><a class="nav-link" href="galeri_laut.html">Galeri</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="kontak_laut.html">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container py-5 mt-4" style="z-index: 2;">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Hubungi MyNature</h2>
+                <p>Kami terbuka untuk pertanyaan, saran, dan kolaborasi edukasi laut.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="contact-card p-4 p-md-5 shadow-lg text-dark">
+                        <h5 class="fw-bold mb-4">Kirim Pesan</h5>
+                        
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Nama Lengkap</label>
+                                    <input type="text" id="name" class="form-control" placeholder="Nama Lengkap" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold">Email</label>
+                                    <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold">Subjek</label>
+                                    <select id="subject" class="form-select" required>
+                                        <option value="" selected disabled>Pilih Subjek</option>
+                                        <option>Pertanyaan Umum</option>
+                                        <option>Edukasi & Kerja Sama</option>
+                                        <option>Saran</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold">Pesan Anda</label>
+                                    <textarea id="message" class="form-control" rows="4" placeholder="Apa yang ingin Anda tanyakan?" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-custom w-100 fw-bold py-2 mt-2">Kirim Pesan Sekarang</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p class="mb-2 fw-bold">Atau melalui media sosial:</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="#" class="text-decoration-none text-primary fw-bold">Instagram</a>
+                                <a href="#" class="text-decoration-none text-danger fw-bold">YouTube</a>
+                                <a href="https://wa.me/6281514682799" class="text-decoration-none text-success fw-bold">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <img src="ubur2 png.png" class="deco-jellyfish" alt="Jellyfish">
+        <img src="ubur2 png.png" class="deco-jell" alt="jell">
+    </section>
+
+    <footer class="text-center p-4">
+        <p class="mb-0">© 2025 Aulia Rahma | 251011700319</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+
+            Swal.fire({
+                title: 'Sedang Mengirim...',
+                text: 'Mohon tunggu sebentar',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: 'Halo ' + name + ', pesanmu sudah kami terima. Cek email secara berkala ya!',
+                    confirmButtonColor: '#003366'
+                });
+                this.reset();
+            }, 1500);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
